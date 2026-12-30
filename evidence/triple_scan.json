@@ -1,0 +1,16 @@
+{
+  "table": 994,
+  "arrays": 17576,
+  "scan": {
+    "limit": 50,
+    "tested": 124944,
+    "wins": 1887,
+    "first": [
+      20,
+      410,
+      7313,
+      7312
+    ],
+    "below": null
+  }
+}

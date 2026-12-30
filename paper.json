@@ -1,0 +1,68 @@
+{
+  "id": "The-Kleitman-West-Problem-for-Triples",
+  "title": "The Kleitman-West problem for triples",
+  "authors": [
+    {
+      "given-names": "Robin",
+      "family-names": "Gounder",
+      "affiliation": "Vaionex Corporation",
+      "email": "robin@vaionex.com"
+    },
+    {
+      "given-names": "Samuel",
+      "family-names": "Schmidt",
+      "affiliation": "Vaionex Corporation, Cornell University"
+    }
+  ],
+  "date": "2026-12-30",
+  "abstract": "We give a recurrence for the largest number of adjacent pairs among m triples on n points, simultaneously at all sizes for sufficiently large n. It constructs an optimizer by solving graph problems and recursing on fewer than half of the remaining triples. Integer certificates identify the first failure of signed orders for triples and the two maximizing types at size 410 in dimension twenty.",
+  "scope": "The asymptotic proof uses the companion preprints on dense recursion and repeated failures of signed orders. There is no explicit starting dimension for the full recurrence. The finite obstruction is independent of those asymptotic inputs.",
+  "keywords": [
+    "Johnson graph",
+    "Kleitman–West problem",
+    "triples",
+    "edge isoperimetry"
+  ],
+  "pages": 8,
+  "pdf": {
+    "path": "The-Kleitman-West-Problem-for-Triples.pdf",
+    "sha256": "08d732ee1f12ecae0e8cf37241af395bf547803a4f4d421fd955c12a3bc6588a",
+    "bytes": 242498
+  },
+  "tex": {
+    "path": "The-Kleitman-West-Problem-for-Triples.tex",
+    "sha256": "08f4ace5306c9081531e8373e87d9bdfe42ec85d3eaa164911296c8ba1a2385c",
+    "bytes": 28247
+  },
+  "pdf_url": "https://github.com/Kohze/kleitman-west-triples/releases/download/v1.0.0/The-Kleitman-West-Problem-for-Triples.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-triples/releases/download/v1.0.0/The-Kleitman-West-Problem-for-Triples.tex",
+  "repository": "https://github.com/Kohze/kleitman-west-triples",
+  "source_directory": "https://github.com/Kohze/kleitman-west-triples/tree/v1.0.0/",
+  "citation": "The-Kleitman-West-Problem-for-Triples.bib",
+  "release": "https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.0.0",
+  "version": "v1.0.0",
+  "status": "preprint",
+  "resource_type": "report",
+  "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
+  "formal_scope": "The Lean checks include the halving inequality, column and rectangle identities, the comparison of the two scores and the split conditions. The asymptotic proof and the integer search are outside the formalization.",
+  "declarations": {
+    "TripleRecursion": 17
+  },
+  "lean_sources": [
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/lean/TripleRecursion.lean"
+  ],
+  "computations": [
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/triples.py",
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/triple_bounds.py",
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/triple_scan.py",
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/triple_proofs.py",
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/exact_slice.py"
+  ],
+  "evidence": [
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/evidence/maxima_through_13.csv",
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/evidence/triple_bounds_through_19.jsonl.gz",
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/evidence/triple_equality.json.gz",
+    "https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/evidence/triple_scan.json"
+  ]
+}

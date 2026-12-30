@@ -1,0 +1,23 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+e83a21a0e15a915dd46f45ede3cca36ed6f84248feccf14ee387afbc38bc5e52  TripleRecursion.lean
+'TripleRecursion.rowGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.strictHalving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.rectangleSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.rectangleDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.rectangleStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.columnEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.pairCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.residualBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.partialCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.fullDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.noNearTie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRecursion.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.TripleRecursion
+Exit status 0
