@@ -1,0 +1,106 @@
+[
+  {
+    "B": 6,
+    "d": 2,
+    "tested": 49,
+    "boundary": 37
+  },
+  {
+    "B": 9,
+    "d": 2,
+    "tested": 156,
+    "boundary": 87,
+    "forced": 1
+  },
+  {
+    "B": 9,
+    "d": 3,
+    "tested": 411,
+    "boundary": 161,
+    "forced": 1
+  },
+  {
+    "B": 12,
+    "d": 2,
+    "tested": 539,
+    "boundary": 158,
+    "forced": 2
+  },
+  {
+    "B": 12,
+    "d": 3,
+    "tested": 2450,
+    "boundary": 285,
+    "forced": 3
+  },
+  {
+    "B": 12,
+    "d": 4,
+    "tested": 7110,
+    "boundary": 779,
+    "forced": 3
+  },
+  {
+    "B": 15,
+    "d": 2,
+    "tested": 1043,
+    "boundary": 228,
+    "forced": 2
+  },
+  {
+    "B": 15,
+    "d": 3,
+    "tested": 7307,
+    "boundary": 401,
+    "forced": 4
+  },
+  {
+    "B": 15,
+    "d": 4,
+    "tested": 37210,
+    "boundary": 1243,
+    "forced": 4
+  },
+  {
+    "B": 18,
+    "d": 2,
+    "tested": 1307,
+    "boundary": 282,
+    "forced": 3
+  },
+  {
+    "B": 18,
+    "d": 3,
+    "tested": 9071,
+    "boundary": 494,
+    "forced": 10
+  },
+  {
+    "B": 18,
+    "d": 4,
+    "tested": 46695,
+    "boundary": 1540,
+    "forced": 11
+  },
+  {
+    "B": 24,
+    "d": 2,
+    "tested": 1835,
+    "boundary": 390,
+    "forced": 5
+  },
+  {
+    "B": 24,
+    "d": 3,
+    "tested": 12599,
+    "boundary": 680,
+    "forced": 22
+  },
+  {
+    "B": 24,
+    "d": 4,
+    "tested": 64383,
+    "boundary": 2116,
+    "forced": 38
+  }
+]

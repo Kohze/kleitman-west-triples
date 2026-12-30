@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}The Kleitman--West problem for triples}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -42,7 +42,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,7 +58,7 @@ compress the added triples into a diagram of full rows with at
 most one partial row. If the single graph link bound is beaten,
 the widest row of the diagram supports the next recursive step.
 We use the continuous and local estimates from the companion
-papers on dense recursion and exact nesting.
+papers on dense recursion and repeated failures of signed orders.
 \end{abstract}
 
 \section{A recurrence for every size}
@@ -505,7 +505,7 @@ word has $r$ contacts into a full one branch or $n-r$ into a
 full zero branch. Empty segments and rank or corank zero have
 score zero. This also supplies a lower bound at every size.
 
-Here are the upper certificates used by \href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/triple_bounds.py}{\texttt{triple\_bounds.py}}.
+Here are the upper certificates used by \href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/checks/triple_bounds.py}{\texttt{triple\_bounds.py}}.
 Shifted triples are ideals of the componentwise order on increasing
 triples. Each selected triple $(i,j,k)$ contributes $i+j+k-6$
 edges to earlier members. Starting with all triples free, a
@@ -526,7 +526,7 @@ and leaf directly. A bound strictly below $d(L+1)$ proves the
 upper bound $L$ when equality need not be enumerated.
 
 For $6\le n\le19$ the streams replayed by
-\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/triple_proofs.py}{\texttt{triple\_proofs.py}} certify equality with the signed
+\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/checks/triple_proofs.py}{\texttt{triple\_proofs.py}} certify equality with the signed
 score at every size from one through $\lfloor\binom n3/2\rfloor$.
 The other sizes follow by complementation and reversal of the
 order. Below dimension six complement individual words to
@@ -559,16 +559,40 @@ predecessors proves completeness.
 
 \paragraph{Additional checks and limitations.}
 The recurrence and its witness construction are in
-\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/triples.py}{\texttt{triples.py}}. The script \href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/triple_scan.py}{\texttt{triple\_scan.py}}
+\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/checks/triples.py}{\texttt{triples.py}}. The script \href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/checks/triple_scan.py}{\texttt{triple\_scan.py}}
 checks $994$ entries of an earlier table through dimension
 thirteen, counts edges in the constructed families, and tests
 Lemma~\ref{rectangle} on $17576$ arrays. It also compares the
 constructed scores with the signed recursion for $124944$
 representatives through dimension fifty. There are $1887$
-strict improvements. This wider scan provides lower bounds only.
+strict improvements. This wider scan by itself provides lower bounds only.
+
+\paragraph{Independent finite check.}
+A separate dynamic program in the accompanying source archive
+(\texttt{triple\_dp.py}) computes all $12\,672$ optimal scores for
+$3\le n\le24$, including both endpoints. They agree with the
+recurrence. There are twelve strict failures of signed orders up to
+half size in these dimensions. The first occurs at $(n,m)=(20,410)$,
+with $7313$ edges against $7312$.
+
+Here are details of the check. Shift and slice on the least letter.
+A shifted graph link is encoded by its strictly decreasing positive
+row lengths $g$ (each row starts immediately after the diagonal).
+Tabulate the best score by size with first link contained in $g$.
+For equality of the link with $g$, delete the least letter from the
+ground. The new first link must be contained in the graph obtained
+by dropping the first row of $g$. This suffices, since the largest
+two letters of every residual triple occur together in the new
+first link by shifting, and the other pairs are smaller.
+Add the link's graph score and three per residual triple for the
+change of labels in the shifted weight. For proper containment take
+the maximum over graphs obtained by deleting one removable cell.
+Every proper subideal omits a maximal cell. The initial case is rank three on two letters, with score zero at
+size zero. This calculation uses no signed-order or conjectured optimal
+scores as input.
 
 Lean 4.34.1 checks $17$ declarations in
-\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/lean/TripleRecursion.lean}{\texttt{TripleRecursion.lean}}, including strict halving, the
+\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/lean/TripleRecursion.lean}{\texttt{TripleRecursion.lean}}, including strict halving, the
 two rectangle increments, row and column identities and the
 inequalities permitting the recursive split. The optimization
 arguments, asymptotic localization and search verifier remain
@@ -578,10 +602,10 @@ supply an effective dimension threshold.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/The-Kleitman-West-Problem-for-Triples.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/The-Kleitman-West-Problem-for-Triples.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -595,11 +619,9 @@ Sci. Hungar. \textbf{32} (1978), 97--120.
 \bibitem{AC} R. Ahlswede and N. Cai,
 \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/144.pdf}{\emph{A counterexample to Kleitman's conjecture concerning an edge-isoperimetric problem}}.
 \bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
-at positive density in the Kleitman--West problem}, companion
-preprint, 30 December 2026.
+at positive density in the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
-of signed orders at positive density}, companion preprint,
-30 December 2026.
+of signed orders at positive density}, \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Quadratic} R. Gounder and S. Schmidt,
 \href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{\emph{The Kleitman--West problem in a uniform quadratic range}},
 preprint, version 1.0.0, 30 December 2026.

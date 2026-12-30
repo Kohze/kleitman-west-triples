@@ -1,21 +1,25 @@
 # The Kleitman-West problem for triples
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-triples/releases/download/v1.0.0/The-Kleitman-West-Problem-for-Triples.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/The-Kleitman-West-Problem-for-Triples.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/The-Kleitman-West-Problem-for-Triples.bib) · [Download all files](https://github.com/Kohze/kleitman-west-triples/releases/download/v1.0.0/The-Kleitman-West-Problem-for-Triples-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-triples/releases/download/v1.1.0/The-Kleitman-West-Problem-for-Triples.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/The-Kleitman-West-Problem-for-Triples.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/The-Kleitman-West-Problem-for-Triples.bib) · [Download all files](https://github.com/Kohze/kleitman-west-triples/releases/download/v1.1.0/The-Kleitman-West-Problem-for-Triples-source.zip)
 
 We give a recurrence for the largest number of adjacent pairs among m triples on n points, simultaneously at all sizes for sufficiently large n. It constructs an optimizer by solving graph problems and recursing on fewer than half of the remaining triples. Integer certificates identify the first failure of signed orders for triples and the two maximizing types at size 410 in dimension twenty.
 
 The asymptotic proof uses the companion preprints on dense recursion and repeated failures of signed orders. There is no explicit starting dimension for the full recurrence. The finite obstruction is independent of those asymptotic inputs.
 
+## Changes in v1.1.0
+
+Adds an independent exact computation of the triple profile through dimension 24 and direct checks of the forced split. [Previous edition](https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The Lean checks include the halving inequality, column and rectangle identities, the comparison of the two scores and the split conditions. The asymptotic proof and the integer search are outside the formalization.
 
-[TripleRecursion.lean](https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/lean/TripleRecursion.lean) (17)
+[TripleRecursion.lean](https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/lean/TripleRecursion.lean) (17)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-triples/blob/v1.0.0/evidence/lean.txt) records 17 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/evidence/lean.txt) records 17 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 
@@ -33,6 +37,18 @@ To repeat the kernel replay, use Lean 4.34.1 with a [built Mathlib checkout](htt
 
 ```text
 python -B checks/replay.py --mathlib PATH_TO_BUILT_MATHLIB
+```
+
+## Additional checks in v1.1.0
+
+Run from the [audit directory](https://github.com/Kohze/kleitman-west-triples/tree/v1.1.0/audit) of a fresh source copy using Python 3.11 with assertions enabled. The output files are supplied. Some commands regenerate them.
+
+The extra calculations use the versions in [requirements.txt](https://github.com/Kohze/kleitman-west-triples/blob/v1.1.0/requirements.txt). The dimension-24 dynamic program requires several GB of RAM. Use the supplied score table to skip that calculation. The independent program computes all 12,672 scores. The comparison script imports the original recurrence only when testing its scores and witnesses against the independent table.
+
+```text
+python -B triple_dp.py 24
+python -B compare.py
+python -B centers.py
 ```
 
 ## Build the paper
